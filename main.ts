@@ -30,12 +30,12 @@ const MAX_LEGS = 2;
 const LEG_MIN = 50_000_000n;
 const LEG_MAX = 250_000_000n;
 
-const STOP_BPS = 300;
+const STOP_BPS = 70;
 const TRAIL_FLOOR_BPS = 55;
-const TRAIL_CEIL_BPS = 300;
+const TRAIL_CEIL_BPS = 120;
 const LOCK_GAIN_BPS = 180;
 const LOCK_TRAIL_BPS = 40;
-const HOLD_CAP = 1400;
+const HOLD_CAP = 240;
 const COOLDOWN = 10;
 
 const BUY_SLIP_BPS = 60;
@@ -121,7 +121,7 @@ function decide(state: BarsState, batch: Batch): OrderInput[] {
         close < emaOf(closes, SLOW_LEN) &&
         emaOf(closes, FAST_LEN) < emaOf(closes, SLOW_LEN);
       const heldFor = batch.seq - book.openedAt;
-      if (gainBps <= -STOP_BPS || dropBps <= -trail || trendGone || heldFor >= HOLD_CAP) {
+      if (gainBps <= -STOP_BPS || dropBps <= -trail || heldFor >= HOLD_CAP) {
         book.legs = 0;
         book.openedAt = -1;
         book.high = 0;
@@ -143,9 +143,8 @@ function decide(state: BarsState, batch: Batch): OrderInput[] {
     const slow = emaOf(closes, SLOW_LEN);
     const momBps = (close / (closes[closes.length - 1 - MOM_LEN] as number) - 1) * 10_000;
     const stretchBps = (close / fast - 1) * 10_000;
-    if (!(close > slow && fast > slow)) continue;
-    if (momBps < 20) continue;
-    if (stretchBps > 60) continue;
+    if (momBps < -200) continue;
+    if (stretchBps > -50) continue;
 
     let leg = LEG_MAX;
     const depth = state.depthAt(symbol);
