@@ -30,8 +30,8 @@ const MAX_LEGS = 2;
 const LEG_MIN = 50_000_000n;
 const LEG_MAX = 250_000_000n;
 
-const STOP_BPS = 40;
-const TRAIL_FLOOR_BPS = 35;
+const STOP_BPS = 70;
+const TRAIL_FLOOR_BPS = 55;
 const TRAIL_CEIL_BPS = 120;
 const LOCK_GAIN_BPS = 180;
 const LOCK_TRAIL_BPS = 40;
@@ -121,7 +121,7 @@ function decide(state: BarsState, batch: Batch): OrderInput[] {
         close < emaOf(closes, SLOW_LEN) &&
         emaOf(closes, FAST_LEN) < emaOf(closes, SLOW_LEN);
       const heldFor = batch.seq - book.openedAt;
-      if (gainBps <= -STOP_BPS || dropBps <= -trail || heldFor >= HOLD_CAP) {
+      if (gainBps >= 60 || gainBps <= -STOP_BPS || dropBps <= -trail || heldFor >= HOLD_CAP) {
         book.legs = 0;
         book.openedAt = -1;
         book.high = 0;
