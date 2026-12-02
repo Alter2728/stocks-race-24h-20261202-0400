@@ -28,7 +28,7 @@ const CRASH_FLOOR_BPS = -120;
 const IMPACT_BPS = 6;
 const MAX_LEGS = 2;
 const LEG_MIN = 50_000_000n;
-const LEG_MAX = 450_000_000n;
+const LEG_MAX = 250_000_000n;
 
 const STOP_BPS = 70;
 const TRAIL_FLOOR_BPS = 55;
@@ -145,7 +145,7 @@ function decide(state: BarsState, batch: Batch): OrderInput[] {
     const stretchBps = (close / fast - 1) * 10_000;
     if (!(close > slow && fast > slow)) continue;
     if (momBps < 0) continue;
-    if (stretchBps > -40) continue;
+    if (stretchBps > -25) continue;
 
     let leg = LEG_MAX;
     const depth = state.depthAt(symbol);
