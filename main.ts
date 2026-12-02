@@ -28,15 +28,15 @@ const CRASH_FLOOR_BPS = -120;
 const IMPACT_BPS = 6;
 const MAX_LEGS = 2;
 const LEG_MIN = 50_000_000n;
-const LEG_MAX = 250_000_000n;
+const LEG_MAX = 450_000_000n;
 
 const STOP_BPS = 70;
 const TRAIL_FLOOR_BPS = 55;
 const TRAIL_CEIL_BPS = 120;
 const LOCK_GAIN_BPS = 180;
 const LOCK_TRAIL_BPS = 40;
-const HOLD_CAP = 480;
-const COOLDOWN = 45;
+const HOLD_CAP = 240;
+const COOLDOWN = 10;
 
 const BUY_SLIP_BPS = 60;
 const SELL_SLIP_BPS = 150;
@@ -144,7 +144,7 @@ function decide(state: BarsState, batch: Batch): OrderInput[] {
     const momBps = (close / (closes[closes.length - 1 - MOM_LEN] as number) - 1) * 10_000;
     const stretchBps = (close / fast - 1) * 10_000;
     if (!(close > slow && fast > slow)) continue;
-    if (momBps < 80) continue;
+    if (momBps < 40) continue;
     if (stretchBps > 45) continue;
 
     let leg = LEG_MAX;
