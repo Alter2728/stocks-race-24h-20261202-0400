@@ -144,8 +144,8 @@ function decide(state: BarsState, batch: Batch): OrderInput[] {
     const momBps = (close / (closes[closes.length - 1 - MOM_LEN] as number) - 1) * 10_000;
     const stretchBps = (close / fast - 1) * 10_000;
     if (!(close > slow && fast > slow)) continue;
-    if (momBps < CRASH_FLOOR_BPS) continue;
-    if (stretchBps > DIP_BPS) continue;
+    if (momBps < 40) continue;
+    if (stretchBps > 45) continue;
 
     let leg = LEG_MAX;
     const depth = state.depthAt(symbol);
